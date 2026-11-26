@@ -11,12 +11,15 @@ function EventDetails({ eventId, onBack }) {
     useEffect(() => {
         async function loadEvent() {
         try {
+            // Send a GET request using the selected event ID
             const response = await fetch(`${API_BASE_URL}/api/events/${eventId}`, {
                 credentials: "include"
             });
             const data = await response.json();
 
+            // Check if the API request was successful
             if (response.ok) {
+                // Store the returned event detials in the event state
                 setEvent(data);
             } else {
                 setError(data.message);
@@ -27,7 +30,10 @@ function EventDetails({ eventId, onBack }) {
         }
         }
 
+        // Call the function to retrive the event details
         loadEvent();
+    
+    // Run useEffect again whenever the selected event ID changes
     }, [eventId]);
 
     return (
@@ -38,6 +44,7 @@ function EventDetails({ eventId, onBack }) {
 
         {error && <p style={{ marginTop: "15px", color: "#c53030" }}>{error}</p>}
 
+        {/* Only display the eve */}
         {event && (
             <div className="content-card" style={{ marginTop: "15px" }}>
             <h3>{event.title}</h3>
@@ -47,6 +54,8 @@ function EventDetails({ eventId, onBack }) {
             </p>
             <p><strong>Location:</strong> {event.location}</p>
             <p><strong>Seats Left:</strong> {event.remaining_capacity}</p>
+
+            {/* Display a warning if there are no remaining seats */}
             {event.remaining_capacity <= 0 && (
                 <p style={{ color: "#c53030", fontWeight: "600" }}>This event is fully booked</p>
             )}

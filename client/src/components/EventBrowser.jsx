@@ -16,26 +16,41 @@ function EventBrowser() {
     useEffect(() => {
         const controller = new AbortController();
 
+        // Waits 300ms before sending the API request
+        // This helps avoid sending too many request while the user is typing
         const timer = setTimeout(async () => {
+
+            // Create query parameters for the API URL
             const params = new URLSearchParams();
+
+            // Add search text if the user has entered something
+            // trim() removes extra spaces from the beginning and the end
             if (search.trim() !== "") params.set("search", search.trim());
+
+            // Add the date filter if the user has selected a date
             if (date !== "") params.set("date", date);
+
+            // Add the selected sorting option
             params.set("sort", sort);
 
             try {
+                // Send a GET request to retrieve envents based on the filters
                 const response = await fetch(`${API_BASE_URL}/api/events?${params.toString()}`, {
-                    credentials: "include",
-                    signal: controller.signal
+                    credentials: "include", // Session coolkie to identify the logged-in user
+                    signal: controller.signal // Allows this requst to cancelled using the controller
                 });
                 const data = await response.json();
 
+                // Check if the API request was successful
                 if (response.ok) {
+                    // Store the returned events in the events state
                     setEvents(data);
                     setError("");
                 } else {
                     setError(data.message);
                 }
             } catch (err) {
+                // Ignore errors caused by intentionally canceling the request
                 if (err.name !== "AbortError") {
                     console.error("Event list error:", err);
                     setError("Failed to load events.");
@@ -59,11 +74,14 @@ function EventBrowser() {
         }
     }
 
-    // Show one event's details instead of the list
+    // If the user has clicked View Details on an event,
+    // display the full details of that selected event instead of the event list.
+    // If selectedEventId is null, skip this block and display all event cards.
     if (selectedEventId !== null) {
         return (
             <EventDetails 
                 eventId={selectedEventId}
+                // Set selectedEventId back to null to display all event cards again
                 onBack={() => setSelectedEventId(null)}
             />
         )
