@@ -6,21 +6,18 @@ const { buildEventsQuery, isValidDateString } = require("../utils/eventQuery")
 
 const router = express.Router();
 
-// Browse upcoming events 
-// Ensure only logged in users can access the events
+// Browse upcoming events (any logged in user)
 router.get("/api/events", requireLogin, async (req, res) => {
     // Get the search, text, date filter and sorting option from the URL
     const { search, date, sort } = req.query;
 
-    // If a date is provided, check whether it is a valid date
+    // Filter by date
     if (date !== undefined && date !== "" && !isValidDateString(date)) {
         return res.status(400).json({message: "Invalid date filter"});
     }
 
     try {
-        // Build the SQL query based on the user's search, date and sort option
-        // This function is defined in utils/eventQuery.js
-        // And executes the query
+       // The SQL for search, date filter and sort is bult in the utils/eventQuery.js
         const query = buildEventsQuery({ search, date, sort });
         const result = await pool.query(query.text, query.values);
 
@@ -37,7 +34,7 @@ router.get("/api/events", requireLogin, async (req, res) => {
     }
 });
 
-// Retrieve the full details of a single event for any logged-in user
+// Get the full details of one event (any logged in user)
 router.get("/api/events/:id", requireLogin, async (req, res) => {
     try {
         // Get all the information about the event using its ID
@@ -56,7 +53,14 @@ router.get("/api/events/:id", requireLogin, async (req, res) => {
             return res.status(404).json({ message: "Event not found" });
         }
 
-        res.json(result.rows[0]);
+        // Check if the logged-in user has already booked this event
+        // so the page can hide the Book Ticket button
+        const booking = await pool.query(
+            "SELECT 1 FROM bookings WHERE user_id = $1 AND event_id = $2",
+            [req.session.user_id, req.params.id]
+        );
+
+        res.json({ ...result.rows[0], already_booked: booking.rows.length > 0 });
     } catch (err) {
         // Handle invalid event IDs, such as letters instead of numbers
         // 22P02 means PostgreSQL could not convert the provided value

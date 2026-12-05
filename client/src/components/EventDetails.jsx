@@ -1,11 +1,18 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, use } from "react";
 import { API_BASE_URL } from "../config";
 import { formatTime } from "../utils/formatTime";
+import MessageBanner from "./MessageBanner"; 
 
 // Full details of one event
-function EventDetails({ eventId, onBack }) {
+function EventDetails({ eventId, onBack, role }) {
     const [event, setEvent] = useState(null);
     const [error, setError] = useState("");
+
+    const [bookingMessage, setBookingMessage] = useState("");
+
+    const [isBooking, setIsBooking] = useState(false);
+
+    const [reloadKey, setReloadKey] = useState(0);
 
     // Load the event whenever a different one is selected
     useEffect(() => {
@@ -34,7 +41,36 @@ function EventDetails({ eventId, onBack }) {
         loadEvent();
     
     // Run useEffect again whenever the selected event ID changes
-    }, [eventId]);
+    }, [eventId, reloadKey]);
+
+    // Book a ticket for this event
+    async function handleBook() {
+        setIsBooking(true);
+        setBookingMessage("");
+
+        try {
+            // Send a POST request to book the selected event
+            const response = await fetch(`${API_BASE_URL}/api/events/${eventId}/book`, {
+                method: "POST",
+                credentials: "include"
+            });
+            const data = await response.json();
+
+            // Show the confirmation or the reason the booking failed (F4.4)
+            setBookingMessage(data.message);
+
+            // Reload the event so "Seats Left" and the button are up to date
+            setReloadKey((key) => key + 1);
+        } catch (err) {
+            console.error("Booking error:", err);
+            setBookingMessage("Failed to book the ticket. Please try again.");
+        } finally {
+            setIsBooking(false);
+        }
+    }
+
+    // True when there are no seats left
+    const isFull = event && event.remaining_capacity <= 0;
 
     return (
         <div>
@@ -55,10 +91,34 @@ function EventDetails({ eventId, onBack }) {
             <p><strong>Location:</strong> {event.location}</p>
             <p><strong>Seats Left:</strong> {event.remaining_capacity}</p>
 
-            {/* Display a warning if there are no remaining seats */}
-            {event.remaining_capacity <= 0 && (
+            {/* Booking confirmation or error message */}
+            <MessageBanner message={bookingMessage} style={{ marginTop: "15px" }} />
+
+            {/* Only Regular Users can book tickets */}
+            {role === "Regular User" && (
+                <div style={{ marginTop: "15px" }}>
+                    {event.already_booked ? (
+                        <p style={{ color: "#234e52", fontWeight: "600" }}>You have booked this event</p>
+                    ) : isFull ? (
+                        <p style={{ color: "#c53030", fontWeight: "600" }}>This event is fully booked</p>
+                    ) : (
+                        <button
+                            type="button"
+                            className="btn-primary"
+                            onClick={handleBook}
+                            disabled={isBooking}
+                        >
+                            {isBooking ? "Booking..." : "Book Ticket"}
+                        </button>
+                    )}
+                </div>
+            )}
+
+            {/* Other roles still see the warning when there are no remaining seats */}
+            {role !== "Regular User" && isFull && (
                 <p style={{ color: "#c53030", fontWeight: "600" }}>This event is fully booked</p>
             )}
+            
             </div>
         )}
         </div>

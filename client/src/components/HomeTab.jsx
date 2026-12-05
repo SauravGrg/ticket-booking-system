@@ -8,7 +8,7 @@ function HomeTab({ role, myEvents, setMessage, fetchOrganizerEvents }) {
         return (
             <div>
                 <h3 style={{ marginBottom: "15px" }}>Upcoming Events</h3>
-                <EventBrowser />
+                <EventBrowser role={role}/>
             </div>
         );
     }

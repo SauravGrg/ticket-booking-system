@@ -9,6 +9,7 @@ const sessionMiddleware = require("./config/session");
 const authRoutes = require("./routes/auth");
 const profileRoutes = require("./routes/profile");
 const eventRoutes = require("./routes/events");
+const bookingRoutes = require("./routes/bookings");
 
 const app = express();
 const port = process.env.PORT || 5000;
@@ -37,6 +38,7 @@ app.get("/", (req, res) => {
 app.use(authRoutes);
 app.use(profileRoutes);
 app.use(eventRoutes);
+app.use(bookingRoutes);
 
 // Test the database connection when the server starts
 pool.query("SELECT NOW()", (err, result) => {

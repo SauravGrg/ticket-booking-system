@@ -4,7 +4,7 @@ import EventCard from "./EventCard";
 import EventDetails from "./EventDetails";
 
 // List of upcoming events with search, date filter and sort (Regular User / Administrator)
-function EventBrowser() {
+function EventBrowser({ role}) {
     const [events, setEvents] = useState([]);
     const [search, setSearch] = useState("");
     const [date, setDate] = useState("");
@@ -14,6 +14,9 @@ function EventBrowser() {
 
     // Reload the list when the search, date or sort changes (short delay while typing)
     useEffect(() => {
+
+        if (selectedEventId !== null) return;
+
         const controller = new AbortController();
 
         // Waits 300ms before sending the API request
@@ -63,7 +66,7 @@ function EventBrowser() {
                 clearTimeout(timer);
                 controller.abort();
             };
-    }, [search, date, sort]);
+    }, [search, date, sort, selectedEventId]);
 
     // Open the date picker when the field is clicked
     function openPicker(e) {
@@ -83,6 +86,8 @@ function EventBrowser() {
                 eventId={selectedEventId}
                 // Set selectedEventId back to null to display all event cards again
                 onBack={() => setSelectedEventId(null)}
+                // Pass the role so EventDetails can show the Book Ticket button
+                role={role}
             />
         )
     }
