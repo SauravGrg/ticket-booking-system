@@ -18,14 +18,17 @@ function EventCard({ ev, onViewDetails, children }) {
             <span className="badge">Capacity: {ev.capacity}</span>
 
             {/* Display remaingin seats if event has been booked */}
-            {ev.remaining_capacity !== undefined && (
+            {ev.remaining_capacity !== undefined && ev.status !== "Cancelled" && (
             <span className="badge" style={{ marginLeft: "8px" }}>
                 Remaining Seats: {ev.remaining_capacity}
             </span>
             )}
             
-            {/* Display the current event status with a green background */}
-            <span className="badge" style={{ marginLeft: "8px", backgroundColor: "#c6f6d5", color: "#22543d" }}>
+            {/* Display the current event status (green = Active, red = Cancelled) */}
+            <span
+                className={`badge ${ev.status === "Cancelled" ? "badge-cancelled" : "badge-active"}`}
+                style={{ marginLeft: "8px" }}
+            >
                 {ev.status}
             </span>
 

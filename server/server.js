@@ -11,6 +11,7 @@ const profileRoutes = require("./routes/profile");
 const eventRoutes = require("./routes/events");
 const bookingRoutes = require("./routes/bookings");
 const organizerRoutes = require("./routes/organizer");
+const notificationRoutes = require("./routes/notifications"); 
 
 const app = express();
 const port = process.env.PORT || 5000;
@@ -41,6 +42,7 @@ app.use(profileRoutes);
 app.use(eventRoutes);
 app.use(bookingRoutes);
 app.use(organizerRoutes); 
+app.use(notificationRoutes); 
 
 // Test the database connection when the server starts
 pool.query("SELECT NOW()", (err, result) => {

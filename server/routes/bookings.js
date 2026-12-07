@@ -85,4 +85,26 @@ router.post("/api/events/:id/book", checkRole("Regular User"), async (req, res) 
     }
 });
 
+// Get all bookings of the logged-in user, with the event details (Regular User only)
+// Cancelled events stay in the list so the user can see the cancellation
+router.get("/api/my-bookings", checkRole("Regular User"), async (req, res) => {
+    try {
+        const result = await pool.query(
+            `SELECT b.booking_id, b.status AS booking_status, b.booking_date,
+                    e.event_id, e.title, to_char(e.date, 'YYYY-MM-DD') AS date,
+                    e.time, e.location, e.status AS event_status
+             FROM bookings b
+             JOIN events e ON e.event_id = b.event_id
+             WHERE b.user_id = $1
+             ORDER BY e.date ASC, e.time ASC`,
+            [req.session.user_id]
+        );
+
+        res.json(result.rows);
+    } catch (err) {
+        console.error(err.message);
+        res.status(500).json({ message: "Something went wrong" });
+    }
+});
+
 module.exports = router;

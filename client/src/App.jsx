@@ -7,6 +7,7 @@ import Sidebar from "./components/Sidebar";
 import TopBar from "./components/TopBar";
 import HomeTab from "./components/HomeTab";
 import MyEventsTab from "./components/MyEventsTab";
+import MyBookingsTab from "./components/MyBookingsTab";
 import ProfileTab from "./components/ProfileTab";
 
 // App only keeps the state that is shared between several components.
@@ -152,6 +153,10 @@ function App() {
                         setMessage={setMessage}
                         fetchOrganizerEvents={fetchOrganizerEvents}
                     />
+                    )}
+
+                    {activeTab === "bookings" && role === "Regular User" && (
+                    <MyBookingsTab />
                     )}
 
                     {activeTab === "profile" && (

@@ -82,7 +82,7 @@ router.get("/api/organizer/events", checkRole("Organizer"), async (req, res) => 
             `SELECT *, to_char(date, 'YYYY-MM-DD') AS event_date, (capacity - COALESCE(booked_count, 0)) AS remaining_capacity
              FROM events
              WHERE user_id = $1
-             ORDER BY date ASC, time ASC`,
+             ORDER BY (status = 'Cancelled') ASC, date ASC, time ASC`,
             [req.session.user_id]
         );
         res.json(result.rows);

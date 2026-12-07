@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { API_BASE_URL } from "../config";
 import EventCard from "./EventCard";
 import EditEventForm from "./EditEventForm";
 import AttendeeList from "./AttendeeList";
@@ -11,6 +12,32 @@ function MyEventsTab({ myEvents, message, setMessage, fetchOrganizerEvents  }) {
 
     // The event whose attendee list is open (null = show the list)
     const [attendeesEventId, setAttendeesEventId] = useState(null);
+
+    // Cancel an event after the organizer confirms
+    async function cancelEvent(ev) {
+        const confirmed = window.confirm(
+            `Cancel "${ev.title}"? Everyone who booked it will be notified. This cannot be undone.`
+        );
+        if (!confirmed) return;
+
+        try {
+            const response = await fetch(`${API_BASE_URL}/api/events/${ev.event_id}/cancel`, {
+                method: "PATCH",
+                credentials: "include"
+            });
+            const data = await response.json();
+
+            setMessage(data.message);
+
+            // Reload the list so the card shows "Cancelled"
+            if (response.ok) {
+                fetchOrganizerEvents();
+            }
+        } catch (err) {
+            console.error("Cancel event error:", err);
+            setMessage("Failed to cancel the event. Please try again.");
+        }
+    }
 
     // Show the attendee list instead of the event cards
     if (attendeesEventId !== null) {
@@ -56,9 +83,19 @@ function MyEventsTab({ myEvents, message, setMessage, fetchOrganizerEvents  }) {
 
                                 {/* Only active events can be edited */}
                                 {ev.status === "Active" && (
+                                    <>
                                     <button type="button" className="btn-secondary" onClick={() => setEditingEvent(ev)}>
                                         Edit
                                     </button>
+                                    <button
+                                        type="button"
+                                        className="btn-secondary"
+                                        style={{ color: "#c53030" }}
+                                        onClick={() => cancelEvent(ev)}
+                                    >
+                                        Cancel Event
+                                    </button>
+                                    </>
                                 )}
                             </div>
                         </EventCard>
