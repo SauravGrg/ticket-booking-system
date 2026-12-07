@@ -10,7 +10,7 @@ function checkBookingAllowed(event, alreadyBooked, today) {
     }
 
     if (event.date < today) {
-        return {isValid: false, status: 400, message: "Event already ended"};
+        return {isValid: false, status: 400, message: "This event has already taken place"};
     }
 
     // Checkin if the event has already been booked or not
@@ -29,7 +29,7 @@ function checkBookingAllowed(event, alreadyBooked, today) {
 
     // Check event capacity
     if (bookedCounts >= totalNumberOfSeats) {
-        return {isValid: false, status: 409, message: "The event is fully booked"};
+        return {isValid: false, status: 409, message: "Sorry, this event is fully booked"};
     }
 
     return { isValid: true};

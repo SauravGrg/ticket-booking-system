@@ -1,7 +1,7 @@
 import { formatTime } from "../utils/formatTime";
 
 // A single event card
-function EventCard({ ev, onViewDetails }) {
+function EventCard({ ev, onViewDetails, children }) {
     return (
         <div className="event-card">
             <div>
@@ -40,6 +40,7 @@ function EventCard({ ev, onViewDetails }) {
                 View Details
             </button>
             )}
+            {children}
         </div>
         </div>
     );

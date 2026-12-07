@@ -3,6 +3,7 @@ const pool = require("../config/db");
 const checkRole = require("../middleware/checkRole");
 const requireLogin = require("../middleware/requireLogin");
 const { buildEventsQuery, isValidDateString } = require("../utils/eventQuery")
+const { validateEventFields } = require("../utils/eventValidator");
 
 const router = express.Router();
 
@@ -78,7 +79,8 @@ router.get("/api/events/:id", requireLogin, async (req, res) => {
 router.get("/api/organizer/events", checkRole("Organizer"), async (req, res) => {
     try {
         const result = await pool.query(
-            `SELECT * FROM events
+            `SELECT *, to_char(date, 'YYYY-MM-DD') AS event_date, (capacity - COALESCE(booked_count, 0)) AS remaining_capacity
+             FROM events
              WHERE user_id = $1
              ORDER BY date ASC, time ASC`,
             [req.session.user_id]
@@ -92,26 +94,16 @@ router.get("/api/organizer/events", checkRole("Organizer"), async (req, res) => 
 
 // Create a new event
 router.post("/api/events", checkRole("Organizer"), async (req, res) => {
-    const { title, description, date, time, location, capacity } = req.body;
-
-    if (!title || !description || !date || !time || !location || capacity === undefined || capacity === "") {
-        return res.status(400).json({ message: "Please fill in all event fields" });
-    }
-
-    if (title.length > 200 || description.length > 5000 || location.length > 1000) {
-        return res.status(400).json({ message: "One or more fields exceed the allowed length" });
-    }
-
-    const eventCapacity = Number(capacity);
-
-    if (!Number.isInteger(eventCapacity) || eventCapacity < 1 || eventCapacity > 100000) {
-        return res.status(400).json({ message: "Capacity must be between 1 and 100000" });
-    }
+    const { title, description, date, time, location } = req.body;
 
     const todayString = new Date().toLocaleDateString("en-CA"); // produces YYYY-MM-DD
-    if (date < todayString) {
-        return res.status(400).json({ message: "Event date cannot be in the past" });
+    const check = validateEventFields(req.body, todayString);
+
+    if (!check.isValid) {
+        return res.status(400).json({ message: check.message });
     }
+
+    const eventCapacity = check.capacity;
 
     try {
         const result = await pool.query(

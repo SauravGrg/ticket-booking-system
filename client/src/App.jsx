@@ -139,13 +139,19 @@ function App() {
                     <HomeTab
                         role={role}
                         myEvents={myEvents}
+                        message={message}
                         setMessage={setMessage}
                         fetchOrganizerEvents={fetchOrganizerEvents}
                     />
                     )}
 
                     {activeTab === "events" && role === "Organizer" && (
-                    <MyEventsTab myEvents={myEvents} />
+                    <MyEventsTab
+                        myEvents={myEvents}
+                        message={message}
+                        setMessage={setMessage}
+                        fetchOrganizerEvents={fetchOrganizerEvents}
+                    />
                     )}
 
                     {activeTab === "profile" && (

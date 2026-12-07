@@ -1,9 +1,10 @@
 import CreateEventForm from "./CreateEventForm";
 import EventCard from "./EventCard";
-import EventBrowser from "./EventBrowser"
+import EventBrowser from "./EventBrowser";
+import MessageBanner from "./MessageBanner";
 
 // HOME tab: create-event form (Organizer) + event listings
-function HomeTab({ role, myEvents, setMessage, fetchOrganizerEvents }) {
+function HomeTab({ role, myEvents, message, setMessage, fetchOrganizerEvents }) {
     if (role === "Regular User" || role === "Administrator") {
         return (
             <div>
@@ -14,6 +15,9 @@ function HomeTab({ role, myEvents, setMessage, fetchOrganizerEvents }) {
     }
     return (
         <div>
+            {/* Shows "Event created successfully" or the server's error message */}
+            <MessageBanner message={message} style={{ marginBottom: "16px" }} />
+            
             {role === "Organizer" && (
                 <CreateEventForm
                     setMessage={setMessage}

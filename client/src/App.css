@@ -256,6 +256,35 @@ body {
   margin-top: 10px;
 }
 
+/* Edit / View Attendees buttons under an organizer's event card */
+.card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  justify-content: center;
+  margin-top: 12px;
+}
+
+/* Organizer's attendee list */
+.attendee-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  text-align: left;
+}
+
+.attendee-table th,
+.attendee-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.attendee-table th {
+  background-color: #edf2f7;
+  color: #4a5568;
+  font-weight: 700;
+}
+
 /* ================= LOGIN & AUTH SCREEN ================= */
 .auth-wrapper {
   display: flex;
