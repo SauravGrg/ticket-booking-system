@@ -9,6 +9,7 @@ import HomeTab from "./components/HomeTab";
 import MyEventsTab from "./components/MyEventsTab";
 import MyBookingsTab from "./components/MyBookingsTab";
 import ProfileTab from "./components/ProfileTab";
+import AdminTab from "./components/AdminTab"; 
 
 // App only keeps the state that is shared between several components.
 // Everything specific to one screen lives in that screen's component file.
@@ -157,6 +158,11 @@ function App() {
 
                     {activeTab === "bookings" && role === "Regular User" && (
                     <MyBookingsTab />
+                    )}
+
+                    {/* Admin Controls tab - Administrators only */}
+                    {activeTab === "admin" && role === "Administrator" && (
+                    <AdminTab message={message} setMessage={setMessage} />
                     )}
 
                     {activeTab === "profile" && (

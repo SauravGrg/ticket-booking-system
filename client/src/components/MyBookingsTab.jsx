@@ -45,7 +45,8 @@ function MyBookingsTab() {
 
         <div className="event-grid">
             {bookings.map((b) => {
-                const isCancelled = b.event_status === "Cancelled";
+                // "Cancelled" by the organizer or "Removed" by an administrator
+                const isCancelled = b.event_status !== "Active";
 
                 return (
                     <div key={b.booking_id} className={`event-card ${isCancelled ? "cancelled" : ""}`}>
@@ -56,13 +57,15 @@ function MyBookingsTab() {
                         </div>
                         <div>
                             <span className={`badge ${isCancelled ? "badge-cancelled" : "badge-active"}`}>
-                                {isCancelled ? "Cancelled" : b.booking_status}
+                                {isCancelled ? b.event_status : b.booking_status}
                             </span>
 
                             {/* On-screen cancellation notice */}
                             {isCancelled && (
                                 <p style={{ color: "#c53030", fontWeight: "600", marginTop: "10px" }}>
-                                    This event was cancelled by the organizer.
+                                    {b.event_status === "Removed"
+                                        ? "This event was removed by an administrator."
+                                        : "This event was cancelled by the organizer."}
                                 </p>
                             )}
                         </div>

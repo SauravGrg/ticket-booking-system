@@ -5,13 +5,15 @@ const cors = require("cors");
 
 const pool = require("./config/db");
 const sessionMiddleware = require("./config/session");
+const checkAccountActive = require("./middleware/checkAccountActive");
 
 const authRoutes = require("./routes/auth");
 const profileRoutes = require("./routes/profile");
 const eventRoutes = require("./routes/events");
 const bookingRoutes = require("./routes/bookings");
 const organizerRoutes = require("./routes/organizer");
-const notificationRoutes = require("./routes/notifications"); 
+const notificationRoutes = require("./routes/notifications");
+const adminRoutes = require("./routes/admin");
 
 const app = express();
 const port = process.env.PORT || 5000;
@@ -31,6 +33,9 @@ app.use(cors({
 // Configure sessions for logged-in users
 app.use(sessionMiddleware);
 
+// Log out users whose account has been deactivated by an administrator
+app.use(checkAccountActive); 
+
 // Test route to make sure the server is running
 app.get("/", (req, res) => {
     res.send(`Server is running on port ${port}`);
@@ -43,6 +48,7 @@ app.use(eventRoutes);
 app.use(bookingRoutes);
 app.use(organizerRoutes); 
 app.use(notificationRoutes); 
+app.use(adminRoutes); 
 
 // Test the database connection when the server starts
 pool.query("SELECT NOW()", (err, result) => {

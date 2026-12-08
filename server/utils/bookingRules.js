@@ -15,7 +15,7 @@ function checkBookingAllowed(event, alreadyBooked, today) {
 
     // Checkin if the event has already been booked or not
     if (alreadyBooked === true) {
-        return {isValid: false, status: 409, message: "You have already booked the event"};
+        return {isValid: false, status: 409, message: "You have already booked this event"};
     }
 
     // Toatal no of tickets that has already been boooked.
