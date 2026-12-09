@@ -2,6 +2,7 @@ const express = require("express");
 const pool = require("../config/db");
 const checkRole = require("../middleware/checkRole");
 const { checkBookingAllowed } = require("../utils/bookingRules");
+const { logError } = require("../utils/logger");
 
 const router = express.Router();
 
@@ -77,7 +78,7 @@ router.post("/api/events/:id/book", checkRole("Regular User"), async (req, res) 
             return res.status(400).json({ message: "Invalid event id" });
         }
 
-        console.log(err.message);
+        logError(err, req);
         res.status(500).json( {message: "Something went wrong" });
     } finally {
         // Always give the connection back to the pool
@@ -102,7 +103,7 @@ router.get("/api/my-bookings", checkRole("Regular User"), async (req, res) => {
 
         res.json(result.rows);
     } catch (err) {
-        console.error(err.message);
+        logError(err, req);
         res.status(500).json({ message: "Something went wrong" });
     }
 });

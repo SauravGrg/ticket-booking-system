@@ -2,6 +2,7 @@ const express = require("express");
 const bcrypt = require("bcrypt");
 const pool = require("../config/db");
 const isValidPassword = require("../utils/password");
+const { logError } = require("../utils/logger");
 
 const router = express.Router();
 
@@ -34,7 +35,7 @@ router.get("/api/profile", async (req, res) => {
         res.json(result.rows[0]);
 
     } catch (err) {
-        console.log(err.message);
+        logError(err, req);
 
         res.status(500).json({
             message: "Something went wrong"
@@ -97,7 +98,7 @@ router.put("/api/profile", async (req, res) => {
         if (err.code === "23505") {
             return res.status(409).json({ message: "That email address is already in use" });
         }
-        console.error(err.message);
+        logError(err, req);
         res.status(500).json({
             message: "Something went wrong"
         });

@@ -2,6 +2,7 @@ const express = require("express");
 const pool = require("../config/db");
 const checkRole = require("../middleware/checkRole");
 const { checkStatusChange, checkEventRemovable } = require("../utils/adminRules");
+const { logError } = require("../utils/logger");
 
 const router = express.Router();
 
@@ -17,7 +18,7 @@ router.get("/api/admin/users", checkRole("Administrator"), async (req, res) => {
 
         res.json(result.rows);
     } catch (err) {
-        console.error(err.message);
+        logError(err, req);
         res.status(500).json({ message: "Something went wrong" });
     }
 });
@@ -53,7 +54,7 @@ router.patch("/api/admin/users/:id/status", checkRole("Administrator"), async (r
             return res.status(400).json({ message: "Invalid user id" });
         }
 
-        console.error(err.message);
+        logError(err, req);
         res.status(500).json({ message: "Something went wrong" });
     }
 });
@@ -74,7 +75,7 @@ router.get("/api/admin/events", checkRole("Administrator"), async (req, res) => 
 
         res.json(result.rows);
     } catch (err) {
-        console.error(err.message);
+        logError(err, req);
         res.status(500).json({ message: "Something went wrong" });
     }
 });
@@ -141,7 +142,7 @@ router.patch("/api/admin/events/:id/remove", checkRole("Administrator"), async (
             return res.status(400).json({ message: "Invalid event id" });
         }
 
-        console.error(err.message);
+        logError(err, req);
         res.status(500).json({ message: "Something went wrong" });
     } finally {
         // Always give the connection back to the pool

@@ -1,4 +1,5 @@
 const pool = require("../config/db");
+const { logError } = require("../utils/logger");
 
 // Log out users whose account was deactivated by an administrator
 async function checkAccountActive(req, res, next) {
@@ -26,7 +27,7 @@ async function checkAccountActive(req, res, next) {
             });
         });
     } catch (err) {
-        console.error(err.message);
+        logError(err, req);
         res.status(500).json({ message: "Something went wrong" });
     }
 }

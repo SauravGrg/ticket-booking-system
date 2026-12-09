@@ -14,6 +14,7 @@ const bookingRoutes = require("./routes/bookings");
 const organizerRoutes = require("./routes/organizer");
 const notificationRoutes = require("./routes/notifications");
 const adminRoutes = require("./routes/admin");
+const { logError } = require("./utils/logger");
 
 const app = express();
 const port = process.env.PORT || 5000;
@@ -49,6 +50,18 @@ app.use(bookingRoutes);
 app.use(organizerRoutes); 
 app.use(notificationRoutes); 
 app.use(adminRoutes); 
+
+// Catch-all error handler - runs if a route throws an error it did not catch itself
+// Must be after all the routes, and needs all 4 parameters so Express knows it handles errors
+app.use((err, req, res, next) => {
+    // Broken JSON in the request body 
+    if (err.type === "entity.parse.failed") {
+        return res.status(400).json({ message: "Invalid request data" });
+    }
+
+    logError(err, req);
+    res.status(500).json({ message: "Something went wrong" });
+});
 
 // Test the database connection when the server starts
 pool.query("SELECT NOW()", (err, result) => {

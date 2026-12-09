@@ -2,6 +2,8 @@ const express = require("express");
 const bcrypt = require("bcrypt");
 const pool = require("../config/db");
 const isValidPassword = require("../utils/password");
+const { LOCK_MINUTES, isAccountLocked, lockedMessage } = require("../utils/loginLock");
+const { logError } = require("../utils/logger");
 
 const router = express.Router();
 
@@ -55,8 +57,8 @@ router.post("/api/register", async (req, res) => {
             message: "Account created successfully"
         });
     } catch (err) {
-        // Print error to console
-        console.log(err.message);
+        // Save the error to the log file
+        logError(err, req);
 
         // Send an error response to the frontend
         res.status(500).json({
@@ -93,11 +95,48 @@ router.post("/api/login", async (req, res) => {
 
         // Get the user information from the query result
         const user = result.rows[0];
+
+        // Count failed attempts in the last LOCK_MINUTES since the last successful login
+        const failedResult = await pool.query(
+            `SELECT COUNT(*) AS failed
+             FROM login_attempts
+             WHERE user_id = $1
+               AND success = FALSE
+               AND attempted_at > NOW() - ($2 * INTERVAL '1 minute')
+               AND attempted_at > COALESCE(
+                   (SELECT MAX(attempted_at) FROM login_attempts WHERE user_id = $1 AND success = TRUE),
+                   'epoch'
+               )`,
+            [user.user_id, LOCK_MINUTES]
+        );
+        const failedCount = Number(failedResult.rows[0].failed);
+
+        // Stop here if the account is locked - the password is not even checked
+        // 423 = Locked
+        if (isAccountLocked(failedCount)) {
+            return res.status(423).json({
+                message: lockedMessage()
+            });
+        }
+
         // Compare the entered password with the hashed password stored in the database
         const passwordMatch = await bcrypt.compare(password, user.password);
 
         // Stop if the passwords do not match
         if (!passwordMatch) {
+            // Record the failed attempt
+            await pool.query(
+                "INSERT INTO login_attempts (user_id, success) VALUES ($1, FALSE)",
+                [user.user_id]
+            );
+
+            // This was the 5th failed attempt - tell the user the account is now locked
+            if (isAccountLocked(failedCount + 1)) {
+                return res.status(423).json({
+                    message: lockedMessage()
+                });
+            }
+
             return res.status(400).json({
                 message: "Invalid email or password"
             });
@@ -110,6 +149,12 @@ router.post("/api/login", async (req, res) => {
             });
         }
 
+        // Record the successful login (this also resets the failed attempt count)
+        await pool.query(
+            "INSERT INTO login_attempts (user_id, success) VALUES ($1, TRUE)",
+            [user.user_id]
+        );
+
         // Store the user's ID in the session after successful login
         req.session.user_id = user.user_id;
 
@@ -119,7 +164,7 @@ router.post("/api/login", async (req, res) => {
         });
 
     } catch (err) {
-        console.log(err.message);
+        logError(err, req);
         res.status(500).json({
             message: "Something went wrong"
         });
@@ -139,7 +184,7 @@ router.post("/api/logout", (req, res) => {
     req.session.destroy((err) => {
         // Handle an error while destroying the session
         if (err) {
-            console.log(err.message);
+            logError(err, req);
 
             return res.status(500).json({
                 message: "Something went wrong"

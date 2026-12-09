@@ -2,6 +2,7 @@ const express = require("express");
 const pool = require("../config/db");
 const checkRole = require("../middleware/checkRole");
 const { validateEventFields, checkEventOwner, checkCapacityChange } = require("../utils/eventValidator");
+const { logError } = require("../utils/logger");
 
 const router = express.Router();
 
@@ -72,7 +73,7 @@ router.put("/api/events/:id", checkRole("Organizer"), async (req, res) => {
             return res.status(400).json({ message: "Invalid event id" });
         }
 
-        console.error(err.message);
+        logError(err, req);
         res.status(500).json({ message: "Something went wrong" });
     } finally {
         client.release();
@@ -138,7 +139,7 @@ router.patch("/api/events/:id/cancel", checkRole("Organizer"), async (req, res) 
             return res.status(400).json({ message: "Invalid event id" });
         }
 
-        console.error(err.message);
+        logError(err, req);
         res.status(500).json({ message: "Something went wrong" });
     } finally {
         client.release();
@@ -177,7 +178,7 @@ router.get("/api/organizer/events/:id/attendees", checkRole("Organizer"), async 
             return res.status(400).json({ message: "Invalid event id" });
         }
 
-        console.error(err.message);
+        logError(err, req);
         res.status(500).json({ message: "Something went wrong" });
     }
 });

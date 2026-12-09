@@ -1,4 +1,5 @@
 const pool = require("../config/db");
+const { logError } = require("../utils/logger");        
 
 // Check whether the logged-in user has the required role
 function checkRole(requiredRole) {
@@ -35,7 +36,7 @@ function checkRole(requiredRole) {
             next();
 
         } catch (err) {
-            console.log(err.message);
+            logError(err, req);
 
             res.status(500).json({
                 message: "Something went wrong"

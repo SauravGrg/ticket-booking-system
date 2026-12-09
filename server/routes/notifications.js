@@ -1,6 +1,7 @@
 const express = require("express");
 const pool = require("../config/db");
 const requireLogin = require("../middleware/requireLogin");
+const { logError } = require("../utils/logger"); 
 
 const router = express.Router();
 
@@ -17,7 +18,7 @@ router.get("/api/notifications", requireLogin, async (req, res) => {
 
         res.json(result.rows);
     } catch (err) {
-        console.error(err.message);
+        logError(err, req);
         res.status(500).json({ message: "Something went wrong" });
     }
 });
@@ -42,7 +43,7 @@ router.patch("/api/notifications/:id/read", requireLogin, async (req, res) => {
             return res.status(400).json({ message: "Invalid notification id" });
         }
 
-        console.error(err.message);
+        logError(err, req);
         res.status(500).json({ message: "Something went wrong" });
     }
 });

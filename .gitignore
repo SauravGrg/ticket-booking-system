@@ -1,2 +1,4 @@
 node_modules/
 .env
+# Server error logs
+server/logs/

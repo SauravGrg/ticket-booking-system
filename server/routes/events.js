@@ -4,6 +4,7 @@ const checkRole = require("../middleware/checkRole");
 const requireLogin = require("../middleware/requireLogin");
 const { buildEventsQuery, isValidDateString } = require("../utils/eventQuery")
 const { validateEventFields } = require("../utils/eventValidator");
+const { logError } = require("../utils/logger");
 
 const router = express.Router();
 
@@ -30,7 +31,7 @@ router.get("/api/events", requireLogin, async (req, res) => {
         if (err.code === "22007" || err.code === "22008") {
             return res.status(400).json({ message: "Invalid date filter" });
         }
-        console.error(err.message);
+        logError(err, req);
         res.status(500).json({ message: "Something went wrong" });
     }
 });
@@ -70,7 +71,7 @@ router.get("/api/events/:id", requireLogin, async (req, res) => {
             return res.status(400).json({ message: "Invalid event id" });
         }
 
-        console.error(err.message);
+        logError(err, req);
         res.status(500).json({ message: "Something went wrong" });
     }
 });
@@ -87,7 +88,7 @@ router.get("/api/organizer/events", checkRole("Organizer"), async (req, res) => 
         );
         res.json(result.rows);
     } catch (err) {
-        console.error(err.message);
+        logError(err, req);
         res.status(500).json({ message: "Something went wrong" });
     }
 });
@@ -128,7 +129,7 @@ router.post("/api/events", checkRole("Organizer"), async (req, res) => {
             event: result.rows[0]
         });
     } catch (err) {
-        console.log(err.message);
+        logError(err, req);
         res.status(500).json({ message: "Something went wrong" });
     }
 });
