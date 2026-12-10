@@ -96,8 +96,9 @@ function EventBrowser({ role}) {
         <div>
             <div className="content-card">
                 <div className="form-group">
-                    <label>Search (title or location)</label>
+                    <label htmlFor="browse-search">Search (title or location)</label>
                     <input 
+                        id="browse-search"
                         type="text"
                         value={search}
                         onChange={(e) => setSearch(e.target.value)}
@@ -105,8 +106,9 @@ function EventBrowser({ role}) {
                 </div>
                 <div className="two-column-grid">
                     <div className="form-group">
-                        <label>Filter by date</label>
+                        <label htmlFor="browse-filter-by-date">Filter by date</label>
                         <input 
+                            id="browse-filter-by-date"
                             type="date"
                             max="9999-12-31"
                             value={date}
@@ -115,8 +117,8 @@ function EventBrowser({ role}) {
                         />
                     </div>
                     <div className="form-group">
-                        <label>Sort by date</label>
-                        <select value={sort} onChange={(e) => setSort(e.target.value)}>
+                        <label htmlFor="browse-sort-by-date">Sort by date</label>
+                        <select id="browse-sort-by-date" value={sort} onChange={(e) => setSort(e.target.value)}>
                             <option value="date_asc">Oldest to Newest</option>
                             <option value="date_desc">Newest to Oldest</option>
                         </select>

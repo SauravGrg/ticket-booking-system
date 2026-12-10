@@ -66,8 +66,9 @@ function EditEventForm({ event, setMessage, onSaved, onClose }) {
                 <div className="two-column-grid">
                 <div>
                     <div className="form-group">
-                    <label>Event Title</label>
+                    <label htmlFor="edit-event-title">Event Title</label>
                     <input
+                        id="edit-event-title"
                         type="text"
                         required
                         maxLength="200"
@@ -76,8 +77,9 @@ function EditEventForm({ event, setMessage, onSaved, onClose }) {
                     />
                     </div>
                     <div className="form-group">
-                    <label>Date</label>
+                    <label htmlFor="edit-date">Date</label>
                     <input
+                        id="edit-date"
                         type="date"
                         required
                         min={new Date().toLocaleDateString("en-CA")}
@@ -88,8 +90,9 @@ function EditEventForm({ event, setMessage, onSaved, onClose }) {
                     />
                     </div>
                     <div className="form-group">
-                    <label>Location</label>
+                    <label htmlFor="edit-location">Location</label>
                     <input
+                        id="edit-location"
                         type="text"
                         required
                         maxLength="1000"
@@ -100,8 +103,9 @@ function EditEventForm({ event, setMessage, onSaved, onClose }) {
                 </div>
                 <div>
                     <div className="form-group">
-                    <label>Description</label>
+                    <label htmlFor="edit-description">Description</label>
                     <textarea
+                        id="edit-description"
                         rows="3"
                         required
                         maxLength="5000"
@@ -110,8 +114,9 @@ function EditEventForm({ event, setMessage, onSaved, onClose }) {
                     />
                     </div>
                     <div className="form-group">
-                    <label>Time</label>
+                    <label htmlFor="edit-time">Time</label>
                     <input
+                        id="edit-time"
                         type="time"
                         required
                         value={eventTime}
@@ -120,8 +125,9 @@ function EditEventForm({ event, setMessage, onSaved, onClose }) {
                     />
                     </div>
                     <div className="form-group">
-                    <label>Capacity ({bookedCount} already booked)</label>
+                    <label htmlFor="edit-capacity">Capacity ({bookedCount} already booked)</label>
                     <input
+                        id="edit-capacity"
                         type="number"
                         required
                         min={Math.max(1, bookedCount)}

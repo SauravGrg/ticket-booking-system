@@ -61,8 +61,9 @@ function CreateEventForm({ setMessage, fetchOrganizerEvents }) {
                 <div className="two-column-grid">
                 <div>
                     <div className="form-group">
-                    <label>Event Title</label>
+                    <label htmlFor="create-event-title">Event Title</label>
                     <input
+                        id="create-event-title"
                         type="text"
                         required
                         maxLength="200"
@@ -71,8 +72,9 @@ function CreateEventForm({ setMessage, fetchOrganizerEvents }) {
                     />
                     </div>
                     <div className="form-group">
-                    <label>Date</label>
+                    <label htmlFor="create-date">Date</label>
                     <input
+                        id="create-date"
                         type="date"
                         required
                         min={new Date().toLocaleDateString("en-CA")}
@@ -83,8 +85,9 @@ function CreateEventForm({ setMessage, fetchOrganizerEvents }) {
                     />
                     </div>
                     <div className="form-group">
-                    <label>Location</label>
+                    <label htmlFor="create-location">Location</label>
                     <input
+                        id="create-location"
                         type="text"
                         required
                         maxLength="1000"
@@ -95,7 +98,7 @@ function CreateEventForm({ setMessage, fetchOrganizerEvents }) {
                 </div>
                 <div>
                     <div className="form-group">
-                    <label>Description</label>
+                    <label htmlFor="create-description">Description</label>
                     <textarea
                         rows="3"
                         required
@@ -105,8 +108,9 @@ function CreateEventForm({ setMessage, fetchOrganizerEvents }) {
                     />
                     </div>
                     <div className="form-group">
-                    <label>Time</label>
+                    <label htmlFor="create-time">Time</label>
                     <input
+                        id="create-time"
                         type="time"
                         required
                         value={eventTime}
@@ -115,8 +119,9 @@ function CreateEventForm({ setMessage, fetchOrganizerEvents }) {
                     />
                     </div>
                     <div className="form-group">
-                    <label>Capacity</label>
+                    <label htmlFor="create-capacity">Capacity</label>
                     <input
+                        id="create-capacity"
                         type="number"
                         required
                         min="1"

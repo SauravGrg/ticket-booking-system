@@ -78,7 +78,7 @@ body {
 .nav-item.active {
   background-color: #2b161c;
   color: #ffffff;
-  border-left: 4px solid #3182ce;
+  border-left: 4px solid #2b6cb0;
   font-weight: 700;
 }
 
@@ -86,7 +86,7 @@ body {
   width: 100%;
   padding: 12px;
   background-color: #2d181c;
-  color: #e53e3e;
+  color: #fc8181;
   border: 1px solid rgba(229, 62, 62, 0.3);
   border-radius: 8px;
   font-weight: 700;
@@ -175,6 +175,10 @@ body {
   letter-spacing: 0.5px;
 }
 
+.two-column-grid label {
+  background-color: #ffffff;
+}
+
 .form-group input,
 .form-group textarea,
 .form-group select {
@@ -191,7 +195,7 @@ body {
 
 .form-group input:focus,
 .form-group textarea:focus {
-  border-color: #3182ce;
+  border-color: #2b6cb0;
   background-color: #ffffff;
 }
 
@@ -228,7 +232,7 @@ body {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  border-top: 4px solid #3182ce;
+  border-top: 4px solid #2b6cb0;
 }
 
 .event-card h4 {
@@ -240,7 +244,7 @@ body {
 
 .event-card p {
   font-size: 14px;
-  color: #718096;
+  color: #5a6578;
   margin-bottom: 8px;
   line-height: 1.4;
 }
@@ -334,7 +338,7 @@ body {
 
 /* Cancelled event cards get a red top border (My Bookings) */
 .event-card.cancelled {
-  border-top-color: #e53e3e;
+  border-top-color: #fc8181;
 }
 
 /* Cancellation notice shown to users who booked a cancelled event */
@@ -409,7 +413,7 @@ body {
 }
 
 .detail-icon {
-  color: #718096;
+  color: #5a6578;
   flex-shrink: 0;
 }
 
@@ -457,7 +461,7 @@ body {
 .attendee-subtitle {
   font-size: 12px;
   font-weight: 700;
-  color: #718096;
+  color: #5a6578;
   text-transform: uppercase;
   letter-spacing: 0.5px;
   margin: 0 0 4px;
@@ -485,7 +489,7 @@ body {
 
 .attendee-empty p {
   font-size: 15px;
-  color: #718096;
+  color: #5a6578;
   margin: 0;
 }
 
@@ -520,14 +524,14 @@ body {
 
 .auth-card .tagline {
   font-size: 14px;
-  color: #718096;
+  color: #5a6578;
   margin-bottom: 28px;
 }
 
 .btn-secondary {
   background: none;
   border: none;
-  color: #3182ce;
+  color: #2b6cb0;
   font-weight: 700;
   cursor: pointer;
   text-decoration: underline;
@@ -543,7 +547,7 @@ body {
   padding: 14px 22px;
   border-radius: 8px;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
-  border-left: 5px solid #3182ce;
+  border-left: 5px solid #2b6cb0;
   z-index: 1000;
   font-size: 14px;
 }

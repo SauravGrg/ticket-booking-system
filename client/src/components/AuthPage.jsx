@@ -78,7 +78,7 @@ function AuthPage({ message, setMessage, setIsLoggedIn, getProfile }) {
     }
 
     return (
-        <div className="auth-wrapper">
+        <main className="auth-wrapper">
             <div className="auth-card">
                 <h1>{!showRegister ? "Login" : "Create Account"}</h1>
                 <p className="tagline">Your pass to every moment</p>
@@ -86,8 +86,9 @@ function AuthPage({ message, setMessage, setIsLoggedIn, getProfile }) {
                 {!showRegister ? (
                 <form onSubmit={loginUser}>
                     <div className="form-group">
-                    <label>Email</label>
+                    <label htmlFor="login-email">Email</label>
                     <input
+                        id="login-email"  
                         type="email"
                         required
                         value={email}
@@ -95,8 +96,9 @@ function AuthPage({ message, setMessage, setIsLoggedIn, getProfile }) {
                     />
                     </div>
                     <div className="form-group">
-                    <label>Password</label>
+                    <label htmlFor="login-password">Password</label>
                     <input
+                        id="login-password"
                         type="password"
                         required
                         value={password}
@@ -114,8 +116,9 @@ function AuthPage({ message, setMessage, setIsLoggedIn, getProfile }) {
                 ) : (
                 <form onSubmit={registerUser}>
                     <div className="form-group">
-                        <label>First Name</label>
+                        <label htmlFor="register-first-name">First Name</label>
                         <input
+                            id="register-first-name"
                             type="text"
                             required
                             value={first_name}
@@ -123,8 +126,9 @@ function AuthPage({ message, setMessage, setIsLoggedIn, getProfile }) {
                         />
                     </div>
                     <div className="form-group">
-                        <label>Last Name</label>
+                        <label htmlFor="register-last-name">Last Name</label>
                         <input
+                            id="register-last-name"
                             type="text"
                             required
                             value={last_name}
@@ -132,8 +136,9 @@ function AuthPage({ message, setMessage, setIsLoggedIn, getProfile }) {
                         />
                     </div>
                     <div className="form-group">
-                        <label>Email</label>
+                        <label htmlFor="register-email">Email</label>
                         <input
+                            id="register-email"
                             type="email"
                             required
                             value={email}
@@ -141,8 +146,9 @@ function AuthPage({ message, setMessage, setIsLoggedIn, getProfile }) {
                         />
                     </div>
                     <div className="form-group">
-                        <label>Password</label>
+                        <label htmlFor="register-password">Password</label>
                         <input
+                            id="register-password"
                             type="password"
                             required
                             value={password}
@@ -151,8 +157,8 @@ function AuthPage({ message, setMessage, setIsLoggedIn, getProfile }) {
                     </div>
                     {/* Account type - Administrator accounts are not available here */}
                     <div className="form-group">
-                        <label>Account Type</label>
-                        <select value={role} onChange={(e) => setRole(e.target.value)}>
+                        <label htmlFor="register-account-type">Account Type</label>
+                        <select id="register-account-type" value={role} onChange={(e) => setRole(e.target.value)}>
                             <option value="Regular User">Regular User</option>
                             <option value="Organizer">Organizer</option>
                         </select>
@@ -169,7 +175,7 @@ function AuthPage({ message, setMessage, setIsLoggedIn, getProfile }) {
 
                 <MessageBanner message={message} style={{ marginTop: "16px" }} />
             </div>
-        </div>
+        </main>
     );
 }
 

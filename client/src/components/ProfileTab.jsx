@@ -76,8 +76,9 @@ function ProfileTab({
         <h3>User Profile</h3>
         <form onSubmit={updateProfile}>
             <div className="form-group">
-            <label>First Name</label>
+            <label htmlFor="profile-first-name">First Name</label>
             <input
+                id="profile-first-name"
                 type="text"
                 required
                 value={firstName}
@@ -85,8 +86,9 @@ function ProfileTab({
             />
             </div>
             <div className="form-group">
-            <label>Last Name</label>
+            <label htmlFor="profile-last-name">Last Name</label>
             <input
+                id="profile-last-name"
                 type="text"
                 required
                 value={lastName}
@@ -94,8 +96,9 @@ function ProfileTab({
             />
             </div>
             <div className="form-group">
-            <label>Email</label>
+            <label htmlFor="profile-email">Email</label>
             <input
+                id="profile-email"
                 type="email"
                 required
                 value={emailInput}
@@ -103,16 +106,18 @@ function ProfileTab({
             />
             </div>
             <div className="form-group">
-            <label>New Password (optional)</label>
+            <label htmlFor="profile-new-password">New Password (optional)</label>
             <input
+                id="profile-new-password"
                 type="password"
                 value={newPassword}
                 onChange={(e) => setNewPassword(e.target.value)}
             />
             </div>
             <div className="form-group">
-            <label>Confirm New Password (optional)</label>
+            <label htmlFor="profile-confirm-new-password">Confirm New Password (optional)</label>
             <input
+                id="profile-confirm-new-password"
                 type="password"
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}
