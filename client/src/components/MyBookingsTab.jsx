@@ -57,15 +57,13 @@ function MyBookingsTab() {
                         </div>
                         <div>
                             <span className={`badge ${isCancelled ? "badge-cancelled" : "badge-active"}`}>
-                                {isCancelled ? b.event_status : b.booking_status}
+                                {isCancelled ? "Cancelled" : b.booking_status}
                             </span>
 
                             {/* On-screen cancellation notice */}
                             {isCancelled && (
                                 <p style={{ color: "#c53030", fontWeight: "600", marginTop: "10px" }}>
-                                    {b.event_status === "Removed"
-                                        ? "This event was removed by an administrator."
-                                        : "This event was cancelled by the organizer."}
+                                    This event has been cancelled.
                                 </p>
                             )}
                         </div>

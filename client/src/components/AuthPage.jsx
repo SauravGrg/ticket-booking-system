@@ -11,6 +11,7 @@ function AuthPage({ message, setMessage, setIsLoggedIn, getProfile }) {
     const [last_name, setLastName] = useState("");
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
+    const [role, setRole] = useState("Regular User"); 
 
     // Send the registration information to the backend
     async function registerUser(event) {
@@ -28,7 +29,8 @@ function AuthPage({ message, setMessage, setIsLoggedIn, getProfile }) {
                 first_name: first_name,
                 last_name: last_name,
                 email: email,
-                password: password
+                password: password,
+                role: role 
             })
         });
 
@@ -38,6 +40,7 @@ function AuthPage({ message, setMessage, setIsLoggedIn, getProfile }) {
         if (response.ok) {
             setEmail("");
             setPassword("");
+            setRole("Regular User");
             setShowRegister(false);
         }
         } catch (err) {
@@ -145,6 +148,14 @@ function AuthPage({ message, setMessage, setIsLoggedIn, getProfile }) {
                             value={password}
                             onChange={(e) => setPassword(e.target.value)}
                         />
+                    </div>
+                    {/* Account type - Administrator accounts are not available here */}
+                    <div className="form-group">
+                        <label>Account Type</label>
+                        <select value={role} onChange={(e) => setRole(e.target.value)}>
+                            <option value="Regular User">Regular User</option>
+                            <option value="Organizer">Organizer</option>
+                        </select>
                     </div>
                     <button type="submit" className="btn-primary">Register</button>
                     <p style={{ marginTop: "15px", fontSize: "14px", color: "#444" }}>

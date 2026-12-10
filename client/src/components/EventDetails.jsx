@@ -1,7 +1,41 @@
-import { useState, useEffect, use } from "react";
+import { useState, useEffect } from "react";
 import { API_BASE_URL } from "../config";
 import { formatTime } from "../utils/formatTime";
 import MessageBanner from "./MessageBanner"; 
+
+// Small line icons drawn with SVG (no icon library needed)
+// Each one is 18x18 and uses the current text colour
+function Icon({ children }) {
+    return (
+        <svg
+            className="detail-icon"
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+        >
+            {children}
+        </svg>
+    );
+}
+
+const CalendarIcon = () => (
+    <Icon><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M16 3v4M8 3v4M3 11h18" /></Icon>
+);
+const ClockIcon = () => (
+    <Icon><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 3" /></Icon>
+);
+const PinIcon = () => (
+    <Icon><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z" /><circle cx="12" cy="10" r="2.5" /></Icon>
+);
+const TicketIcon = () => (
+    <Icon><path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2v-2a2 2 0 0 0 0-4z" /><path d="M14 6v12" /></Icon>
+);
 
 // Full details of one event
 function EventDetails({ eventId, onBack, role }) {
@@ -72,35 +106,50 @@ function EventDetails({ eventId, onBack, role }) {
     // True when there are no seats left
     const isFull = event && event.remaining_capacity <= 0;
 
-    return (
-        <div>
-        <button type="button" className="btn-secondary" onClick={onBack}>
-            &larr; Back to events
+        return (
+        <div className="event-details">
+        <button type="button" className="btn-back" onClick={onBack}>
+            &larr; Back
         </button>
 
         {error && <p style={{ marginTop: "15px", color: "#c53030" }}>{error}</p>}
 
-        {/* Only display the eve */}
+        {/* Only display the event once it has loaded */}
         {event && (
-            <div className="content-card" style={{ marginTop: "15px" }}>
+            <div className="content-card event-details-card">
             <h3>{event.title}</h3>
-            <p><strong>Description:</strong> {event.description}</p>
-            <p>
-                <strong>Date &amp; Time:</strong> {event.date ? event.date.substring(0, 10) : ""} at {formatTime(event.time)}
-            </p>
-            <p><strong>Location:</strong> {event.location}</p>
-            <p><strong>Seats Left:</strong> {event.remaining_capacity}</p>
+            <p className="event-details-description">{event.description}</p>
+
+            {/* One row per detail, each with an icon */}
+            <div className="detail-rows">
+                <div className="detail-row">
+                    <CalendarIcon />
+                    <span>{event.date ? event.date.substring(0, 10) : ""}</span>
+                </div>
+                <div className="detail-row">
+                    <ClockIcon />
+                    <span>{formatTime(event.time)}</span>
+                </div>
+                <div className="detail-row">
+                    <PinIcon />
+                    <span>{event.location}</span>
+                </div>
+                <div className="detail-row">
+                    <TicketIcon />
+                    <span>{event.remaining_capacity} seats left</span>
+                </div>
+            </div>
 
             {/* Booking confirmation or error message */}
-            <MessageBanner message={bookingMessage} style={{ marginTop: "15px" }} />
+            <MessageBanner message={bookingMessage} style={{ marginTop: "18px" }} />
 
             {/* Only Regular Users can book tickets */}
             {role === "Regular User" && (
-                <div style={{ marginTop: "15px" }}>
+                <div className="event-details-action">
                     {event.already_booked ? (
-                        <p style={{ color: "#234e52", fontWeight: "600" }}>You have booked this event</p>
+                        <p className="status-text booked">You have booked this event</p>
                     ) : isFull ? (
-                        <p style={{ color: "#c53030", fontWeight: "600" }}>This event is fully booked</p>
+                        <p className="status-text full">This event is fully booked</p>
                     ) : (
                         <button
                             type="button"
@@ -116,9 +165,10 @@ function EventDetails({ eventId, onBack, role }) {
 
             {/* Other roles still see the warning when there are no remaining seats */}
             {role !== "Regular User" && isFull && (
-                <p style={{ color: "#c53030", fontWeight: "600" }}>This event is fully booked</p>
+                <div className="event-details-action">
+                    <p className="status-text full">This event is fully booked</p>
+                </div>
             )}
-            
             </div>
         )}
         </div>

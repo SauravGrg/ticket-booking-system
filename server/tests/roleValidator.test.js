@@ -24,3 +24,20 @@ test("only Organizer should return true for isOrganizer", () => {
     expect(isOrganizer("Regular User")).toBe(false);
     expect(isOrganizer("Administrator")).toBe(false);
 });
+
+// ---------- Role chosen during sign-up ----------
+
+test("Regular User and Organizer can be chosen when signing up", () => {
+    expect(isValidSignupRole("Regular User")).toBe(true);
+    expect(isValidSignupRole("Organizer")).toBe(true);
+});
+
+test("Administrator cannot be chosen when signing up", () => {
+    expect(isValidSignupRole("Administrator")).toBe(false);
+});
+
+test("unknown or empty roles cannot be chosen when signing up", () => {
+    expect(isValidSignupRole("SuperAdmin")).toBe(false);
+    expect(isValidSignupRole("")).toBe(false);
+    expect(isValidSignupRole(undefined)).toBe(false);
+});

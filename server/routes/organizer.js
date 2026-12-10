@@ -120,7 +120,7 @@ router.patch("/api/events/:id/cancel", checkRole("Organizer"), async (req, res) 
         );
 
         // Create a cancellation notice for every user who booked it
-        const notice = `"${event.title}" on ${event.date} has been cancelled by the organizer.`;
+        const notice = `"${event.title}" on ${event.date} has been cancelled.`;
         const notified = await client.query(
             `INSERT INTO notifications (user_id, event_id, message)
              SELECT user_id, event_id, $2 FROM bookings WHERE event_id = $1`,

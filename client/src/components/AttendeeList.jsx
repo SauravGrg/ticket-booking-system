@@ -33,26 +33,41 @@ function AttendeeList({ eventId, onBack }) {
         loadAttendees();
     }, [eventId]);
 
-    return (
-        <div>
-        <button type="button" className="btn-secondary" onClick={onBack}>
-            &larr; Back to my events
+        return (
+        <div className="attendee-page">
+        <button type="button" className="btn-back" onClick={onBack}>
+            &larr; Back
         </button>
 
-        <div className="content-card" style={{ marginTop: "15px" }}>
-            <h3>Attendees{title ? ` - ${title}` : ""}</h3>
+        <div className="content-card attendee-card">
+            {/* Event name and number of attendees */}
+            <div className="attendee-header">
+                <div>
+                    <p className="attendee-subtitle">Attendees</p>
+                    <h3>{title}</h3>
+                </div>
+                {!isLoading && !error && (
+                    <span className="badge attendee-count">{attendees.length} booked</span>
+                )}
+            </div>
 
             {error && <p style={{ color: "#c53030" }}>{error}</p>}
 
+            {/* Nobody has booked yet */}
             {!isLoading && !error && attendees.length === 0 && (
-                <p style={{ color: "#718096" }}>No one has booked this event yet.</p>
+                <div className="attendee-empty">
+                    <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                        <circle cx="9" cy="8" r="3.5" />
+                        <path d="M2.5 20a6.5 6.5 0 0 1 13 0" />
+                        <path d="M16 4.5a3.5 3.5 0 0 1 0 7M18.5 14.5a6.5 6.5 0 0 1 3 5.5" />
+                    </svg>
+                    <p>No one has booked this event yet.</p>
+                </div>
             )}
 
+            {/* List of attendees */}
             {attendees.length > 0 && (
-                <>
-                <p style={{ color: "#718096", marginBottom: "15px" }}>
-                    Total attendees: <strong>{attendees.length}</strong>
-                </p>
                 <table className="attendee-table">
                     <thead>
                         <tr>
@@ -70,12 +85,15 @@ function AttendeeList({ eventId, onBack }) {
                                 <td>{a.first_name} {a.last_name}</td>
                                 <td>{a.email}</td>
                                 <td>{new Date(a.booking_date).toLocaleDateString("en-CA")}</td>
-                                <td>{a.status}</td>
+                                <td>
+                                    <span className={`badge ${a.status === "Confirmed" ? "badge-active" : "badge-cancelled"}`} style={{ marginTop: 0 }}>
+                                        {a.status}
+                                    </span>
+                                </td>
                             </tr>
                         ))}
                     </tbody>
                 </table>
-                </>
             )}
         </div>
         </div>

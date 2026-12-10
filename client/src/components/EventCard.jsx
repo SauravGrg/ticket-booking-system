@@ -36,8 +36,7 @@ function EventCard({ ev, onViewDetails, children }) {
             {onViewDetails && (
             <button
                 type="button"
-                className="btn-secondary"
-                style={{ marginTop: "10px" }}
+                className="btn-outline card-view-btn"
                 onClick={() => onViewDetails(ev.event_id)}
             >
                 View Details

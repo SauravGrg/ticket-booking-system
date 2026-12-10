@@ -2,6 +2,7 @@ const express = require("express");
 const bcrypt = require("bcrypt");
 const pool = require("../config/db");
 const isValidPassword = require("../utils/password");
+const { isValidSignupRole } = require("../utils/roleValidator");
 const { LOCK_MINUTES, isAccountLocked, lockedMessage } = require("../utils/loginLock");
 const { logError } = require("../utils/logger");
 
@@ -12,10 +13,19 @@ router.post("/api/register", async (req, res) => {
     // Get the registration information from the request
     const {first_name, last_name, email, password} = req.body;
 
+    const role = req.body.role || "Regular User";
+
     // Make sure all required fields were provided
     if (!first_name || !last_name || !email || !password) {
         return res.status(400).json({
             message: "All field are require"
+        })
+    }
+
+    // Only Regular User or Organizer can be chosen when signing up (F1.4)
+    if (!isValidSignupRole(role)) {
+        return res.status(400).json({
+            message: "Please choose a valid account type"
         })
     }
 
@@ -48,7 +58,7 @@ router.post("/api/register", async (req, res) => {
             (first_name, last_name, email, password, role, account_status)
             VALUES ($1, $2, $3, $4, $5, $6)`,
             [
-                first_name, last_name, email, hashedPasswrord, "Regular User", "Active"
+                first_name, last_name, email, hashedPasswrord, role, "Active"
             ]
         );
 

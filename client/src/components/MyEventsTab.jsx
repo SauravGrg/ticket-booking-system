@@ -77,20 +77,19 @@ function MyEventsTab({ myEvents, message, setMessage, fetchOrganizerEvents  }) {
                         <EventCard key={ev.event_id} ev={ev}>
                             {/* Buttons shown under each card */}
                             <div className="card-actions">
-                                <button type="button" className="btn-secondary" onClick={() => setAttendeesEventId(ev.event_id)}>
+                                <button type="button" className="btn-outline" onClick={() => setAttendeesEventId(ev.event_id)}>
                                     View Attendees
                                 </button>
 
                                 {/* Only active events can be edited */}
                                 {ev.status === "Active" && (
                                     <>
-                                    <button type="button" className="btn-secondary" onClick={() => setEditingEvent(ev)}>
+                                    <button type="button" className="btn-outline" onClick={() => setEditingEvent(ev)}>
                                         Edit
                                     </button>
                                     <button
                                         type="button"
-                                        className="btn-secondary"
-                                        style={{ color: "#c53030" }}
+                                        className="btn-outline danger"
                                         onClick={() => cancelEvent(ev)}
                                     >
                                         Cancel Event
