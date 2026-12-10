@@ -17,6 +17,17 @@ const adminRoutes = require("./routes/admin");
 const { logError } = require("./utils/logger");
 
 const app = express();
+
+// Security headers (OWASP ZAP findings)
+app.disable("x-powered-by");
+app.use((req, res, next) => {
+    res.setHeader("X-Content-Type-Options", "nosniff");
+    res.setHeader("X-Frame-Options", "DENY");
+    res.setHeader("Content-Security-Policy", "default-src 'none'; frame-ancestors 'none'");
+    res.setHeader("Strict-Transport-Security", "max-age=31536000; includeSubDomains");
+    next();
+});
+
 const port = process.env.PORT || 5000;
 
 app.set("trust proxy", 1);
