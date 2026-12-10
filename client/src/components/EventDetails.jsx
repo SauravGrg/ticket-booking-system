@@ -103,6 +103,33 @@ function EventDetails({ eventId, onBack, role }) {
         }
     }
 
+        // Download the booked event as an .ics file for the user's calendar
+    async function downloadCalendar() {
+        try {
+            const response = await fetch(`${API_BASE_URL}/api/events/${eventId}/calendar`, {
+                credentials: "include"
+            });
+
+            if (!response.ok) {
+                const data = await response.json();
+                setBookingMessage(data.message);
+                return;
+            }
+
+            // Save the file: turn the response into a temporary link and click it
+            const file = await response.blob();
+            const url = URL.createObjectURL(file);
+            const link = document.createElement("a");
+            link.href = url;
+            link.download = `${event.title}.ics`;
+            link.click();
+            URL.revokeObjectURL(url);
+        } catch (err) {
+            console.error("Calendar download error:", err);
+            setBookingMessage("Failed to download the calendar file.");
+        }
+    }
+
     // True when there are no seats left
     const isFull = event && event.remaining_capacity <= 0;
 
@@ -147,7 +174,12 @@ function EventDetails({ eventId, onBack, role }) {
             {role === "Regular User" && (
                 <div className="event-details-action">
                     {event.already_booked ? (
+                        <>
                         <p className="status-text booked">You have booked this event</p>
+                        <button type="button" className="btn-outline card-view-btn" onClick={downloadCalendar}>
+                            Add to calendar (.ics)
+                        </button>
+                        </>
                     ) : isFull ? (
                         <p className="status-text full">This event is fully booked</p>
                     ) : (

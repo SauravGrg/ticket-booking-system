@@ -3,6 +3,7 @@ const pool = require("../config/db");
 const checkRole = require("../middleware/checkRole");
 const { checkBookingAllowed } = require("../utils/bookingRules");
 const { logError } = require("../utils/logger");
+const { buildCalendarFile, calendarFileName } = require("../utils/calendarFile");
 
 const router = express.Router();
 
@@ -107,5 +108,44 @@ router.get("/api/my-bookings", checkRole("Regular User"), async (req, res) => {
         res.status(500).json({ message: "Something went wrong" });
     }
 });
+
+// Download a booked event as an .ics calendar file (Regular User only)
+// Only works for the user's own confirmed booking of an active event
+router.get("/api/events/:id/calendar", checkRole("Regular User"), async (req, res) => {
+    try {
+        const result = await pool.query(
+            `SELECT e.event_id, e.title, e.description, e.location,
+                    to_char(e.date, 'YYYY-MM-DD') AS date, e.time
+             FROM bookings b
+             JOIN events e ON e.event_id = b.event_id
+             WHERE b.user_id = $1
+               AND b.event_id = $2
+               AND b.status = 'Confirmed'
+               AND e.status = 'Active'`,
+            [req.session.user_id, req.params.id]
+        );
+
+        if (result.rows.length === 0) {
+            return res.status(404).json({ message: "You do not have a booking for this event" });
+        }
+
+        const event = result.rows[0];
+
+        // Tell the browser this is a calendar file to download
+        res.setHeader("Content-Type", "text/calendar; charset=utf-8");
+        res.setHeader("Content-Disposition", `attachment; filename="${calendarFileName(event.title)}"`);
+        res.send(buildCalendarFile(event));
+    } catch (err) {
+        // 22P02 = the id in the URL is not a number
+        if (err.code === "22P02") {
+            return res.status(400).json({ message: "Invalid event id" });
+        }
+
+        logError(err, req);
+        res.status(500).json({ message: "Something went wrong" });
+    }
+});
+
+module.exports = router;
 
 module.exports = router;
